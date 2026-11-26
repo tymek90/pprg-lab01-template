@@ -6,8 +6,30 @@ public static class DungeonMap
     {
         char[,] map = new char[height, width];
 
-        // TODO: zbuduj podłogę i ściany na krawędziach.
-        return map;
+       if (width < 3 || height < 3)
+{
+    throw new ArgumentException("Mapa musi mieć minimum 3 kolumny i 3 wiersze.");
+}
+
+for (int numerWiersza = 0; numerWiersza < map.GetLength(0); numerWiersza++)
+{
+    for (int numerKolumny = 0; numerKolumny < map.GetLength(1); numerKolumny++)
+    {
+        if (numerWiersza == 0 ||
+            numerWiersza == height - 1 ||
+            numerKolumny == 0 ||
+            numerKolumny == width - 1)
+        {
+            map[numerWiersza, numerKolumny] = '#';
+        }
+        else
+        {
+            map[numerWiersza, numerKolumny] = '.';
+        }
+    }
+}
+
+return map;
     }
 
     public static char[,] CreateSample()

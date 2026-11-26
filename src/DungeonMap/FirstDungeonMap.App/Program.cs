@@ -31,26 +31,63 @@ public static class Program
         }
     }
 
-    private static void Task1()
+private static void Task1()
+{
+    char[,] mapa =
     {
-        char[,] map =
+        { '#', '#', '#', '#', '#' },
+        { '#', '.', '.', '>', '#' },
+        { '#', '.', '.', '.', '#' },
+        { '#', '#', '#', '#', '#' }
+    };
+
+    
+    for (int numerWiersza = 0; numerWiersza < mapa.GetLength(0); numerWiersza++)
+    {
+        for (int numerKolumny = 0; numerKolumny < mapa.GetLength(1); numerKolumny++)
         {
-            { '#', '#', '#', '#', '#' },
-            { '#', '.', '.', '>', '#' },
-            { '#', '.', '.', '.', '#' },
-            { '#', '#', '#', '#', '#' }
-        };
+            Console.Write(mapa[numerWiersza, numerKolumny]);
+        }
 
-        // TODO: wyświetl mapę wierszami za pomocą dwóch pętli.
-        Console.WriteLine($"Mapa ma {map.GetLength(0)} wiersze i {map.GetLength(1)} kolumn.");
+        Console.WriteLine();
     }
 
-    private static void Task2()
+    
+    Console.WriteLine();
+    Console.WriteLine("Liczba wszystkich pol: " + mapa.Length);
+    Console.WriteLine("Liczba wierszy: " + mapa.GetLength(0));
+    Console.WriteLine("Liczba kolumn: " + mapa.GetLength(1));
+    Console.WriteLine("Symbol na pozycji (3, 1): " + mapa[1, 3]);
+}
+
+  private static void Task2()
+{
+    int szerokoscMapy = 12;
+    int wysokoscMapy = 7;
+
+    char[,] mapa = new char[wysokoscMapy, szerokoscMapy];
+
+    
+    for (int numerWiersza = 0; numerWiersza < mapa.GetLength(0); numerWiersza++)
     {
-        char[,] map = new char[7, 12];
-        // TODO: wypełnij krawędzie '#', a wnętrze '.'.
-        MapRenderer.Print(map);
+        for (int numerKolumny = 0; numerKolumny < mapa.GetLength(1); numerKolumny++)
+        {
+            if (numerWiersza == 0 ||
+                numerWiersza == wysokoscMapy - 1 ||
+                numerKolumny == 0 ||
+                numerKolumny == szerokoscMapy - 1)
+            {
+                mapa[numerWiersza, numerKolumny] = '#';
+            }
+            else
+            {
+                mapa[numerWiersza, numerKolumny] = '.';
+            }
+        }
     }
+
+    MapRenderer.Print(mapa);
+}
 
     private static void Task3()
     {
